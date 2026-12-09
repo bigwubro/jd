@@ -1,0 +1,46 @@
+# Autotest Configuration
+
+testset_builder:
+  source_dir: "C:/Users/zzzyo/Downloads/testset_docs/知识库测试数据集"
+  output: 
+    directory: "testset/testset_generation"
+    filename: "testset_Keysight_1000.csv"
+  transform:
+    auto: false
+    property: "keyphrases"
+    headlines_max_num: 20
+    headline_splitter_max_tokens: 2000
+    keyphrase_max_num: 10
+    overlap_threshold: 0.9  
+  persona:
+    auto: false
+    num_personas: 4
+    config_fp: "test/persona_Keysight.json"
+  query_distribution:
+    single_hop_specific:
+      headlines: 0.5
+      keyphrases: 0.5
+  language: chinese
+  testset_size: 10
+  test_size_per_persona: 50
+  timeout: 300
+
+testset_evaluator:
+  input: "C:/Users/zzzyo/Downloads/问题+上下文直答1.csv"
+  output: "outputs/知识库AI评估1226/问题+上下文直答1.csv"
+  language: chinese
+  timeout: 600
+  # Stage3 评分并发数。
+  max_workers: 8
+  answer_correctness_mode: conclusion # conclusion: 现有结论评分；score_points: 按标准答案得分点覆盖率评分
+  answer_correctness_beta: 2.0 # conclusion 模式下调整精确率与召回率的权重
+  # null 表示使用全部 retrieved_contexts；设置为正整数时才限制 Top-K。
+  retrieved_contexts_top_k: null
+  # 上下文指标按批评审，仍覆盖全部 retrieved_contexts，不进行 Top-K 截断。
+  context_evaluation_batch_size: 8
+  # 每个上下文批次独立的模型请求超时（秒）。
+  context_evaluation_batch_timeout: 90
+  # 单批返回为空、缺项或索引不连续时的额外重试次数。
+  context_evaluation_batch_retries: 1
+  # false: Stage3 runs all metrics registered in evaluate.py.
+  correctness_only: false

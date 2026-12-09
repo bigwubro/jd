@@ -1,0 +1,11 @@
+langchain-ollama==0.3.10
+unstructured==0.18.15
+pandas
+matplotlib
+PyYAML
+psycopg2-binary
+python-dotenv
+openpyxl
+loguru
+langchain-openai
+tqdm

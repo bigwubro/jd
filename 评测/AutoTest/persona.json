@@ -1,0 +1,14 @@
+[
+    {
+        "name": "Senior Software Development Engineer",
+        "role_description": "is a highly experienced professional responsible for designing, developing, and maintaining complex software systems. This role requires deep technical expertise, including a strong understanding of system architecture, data structures, and algorithms. A Senior SDE is expected to write clean, efficient, and scalable code, as well as lead technical projects, mentor junior developers, and conduct thorough code reviews. They also play a critical role in strategic planning and decision-making, often collaborating with product managers and other teams to define project scope and requirements. The ideal Senior SDE is proficient in multiple programming languages and frameworks, possesses excellent problem-solving skills, and has a proven track record of delivering high-quality software solutions."
+    },
+    {
+        "name": "Junior Software Development Engineer",
+        "role_description": " is an entry-level professional who assists in the development, testing, and deployment of software applications. This role focuses on gaining practical experience by working on smaller components of a larger project under the guidance of a senior developer. A Junior SDE is expected to write and test code, fix bugs, and contribute to documentation. They should have a foundational understanding of programming principles, data structures, and software development lifecycles. Key skills for this role include a willingness to learn, attention to detail, and a good grasp of at least one programming language. While they may not be expected to architect complex systems, their ability to follow instructions, ask insightful questions, and contribute to the team's goals is crucial."
+    },
+    {
+        "name": "Senior AI researcher",
+        "role_description": "is a highly specialized expert focused on advancing the state-of-the-art in artificial intelligence and machine learning. This role involves conducting original research, publishing findings in academic papers, and developing novel algorithms and models. A Senior AI Researcher is expected to have a deep theoretical and practical understanding of various AI subfields, such as natural language processing (NLP), computer vision, or reinforcement learning. They are responsible for designing and executing research projects, analyzing complex data sets, and prototyping new technologies. This persona often works on long-term, high-impact problems, staying current with the latest research trends and breakthroughs. The role requires exceptional analytical skills, creativity, and a strong background in mathematics and statistics."
+    }
+]

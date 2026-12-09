@@ -1,0 +1,260 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python 调试程序: 当前文件",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal",
+            "python": "${command:python.interpreterPath}",
+            "justMyCode": false
+        },
+        {
+            "name": "测试答案生成: API问答",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/generate_responses.py",
+            "console": "integratedTerminal",
+            "python": "${command:python.interpreterPath}",
+            "args": [
+                "--input",
+                "test/testset_Keysight_response.csv",
+                "--output",
+                "test/testset_Keysight_api_ds.csv",
+                "--provider",
+                "deepseek",   // "gpt-5"/"deepseek"
+                "--max-workers",
+                "16",
+            ],
+            "env":{  
+            },
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "生成问答测试集:",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/build_test_dataset.py",
+            "console": "integratedTerminal",
+            "python": "${command:python.interpreterPath}",
+            "args": [],
+            "env": {},
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "测试问答metric:",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/evaluate.py",
+            "console": "integratedTerminal",
+            "python": "${command:python.interpreterPath}",
+            "args": [
+            ],
+            "env": {},
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "多跳问题文档事实实体提取",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/extract_statements_entities.py",
+            "console": "integratedTerminal",
+            "python": "${command:python.interpreterPath}",
+            "args": [
+                "--output-csv",
+                "C:/Users/zzzyo/PycharmProjects/AutoTest/test/output.csv",
+                "--stats-output-csv",
+                "C:/Users/zzzyo/PycharmProjects/AutoTest/test/multi_hop_extraction_statistics.csv",
+            ],
+            "env": {},
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "RAG系统带上下文批量问答",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/answer_with_context_RAG.py",
+            "console": "integratedTerminal",
+            "python": "${command:python.interpreterPath}",
+            "args": [
+                "--config-yaml",
+                "D:/测试代码/AutoTest/config/ai 矩阵数据集/Q2Q3/知识库AI人工评估配置.yaml",
+                "--output-dir",
+                "outputs/AI agent矩阵数据/Q2Q3/Q2Q3知识库",
+                "--max-workers",
+                "16",
+                 "--timeout",
+                "600",
+            ],
+            "env": {},
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "硅基流动API批量测试问答",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/batch_test_siliconflow_qa.py",
+            "console": "integratedTerminal",
+            "python": "${command:python.interpreterPath}",
+            "args": [
+                "--input", 
+                "outputs/回归测试/半导体刻蚀单跳扩2_26_0212/半导体人工AI评估/混合1.csv",
+                "--output-dir",
+                "outputs/回归测试/半导体刻蚀单跳扩2_26_0212/半导体单跳知识库",
+                "--prefix", "单跳扩2",
+                "--combos", "ds_ret,ds_ref",
+                "--max-workers", 
+                "10",
+           ],
+            "env": {},
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "生成自动化测试报告",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/generate_report.py",
+            "console": "integratedTerminal",
+            "python": "${command:python.interpreterPath}",
+            "args": [
+                "--input_dir",
+                "outputs/回归测试/回归测试260408/keysight单跳扩2/evaluation_data/scores",
+            ],
+            "env": {},
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "批量评测得分",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/batch_evaluate.py",
+            "console": "integratedTerminal",
+            "python": "${command:python.interpreterPath}",
+            "args": [
+            ],
+            "env": {},
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "自动提取问答记录",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/collect_user_qa_records.py",
+            "console": "integratedTerminal",
+            "python": "${command:python.interpreterPath}",
+            "args": [
+               "--user-ids",
+                "20260126093752e53fec7f, 20260130112924cff2bf93, 2026010917324183aef313, 20260109173206f978a2e0, 2025120210101118741ae7",
+                "--kb-ids",
+                "000130113439000229, 000128154046000111, 000128154029000108, 000128153956000105, 000112134606005979, 000104161713000207",                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+                 "--start",
+                "2026-02-06",
+                "--end",
+                "2026-02-09",
+            ],
+            "env": {},
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "自动提取用户打分与反馈",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/aggregate_user_scores.py",
+            "console": "integratedTerminal",
+            "python": "${command:python.interpreterPath}",
+            "args": [
+                "--input-csv",
+                "用户问答内容收集表_2026-02-06_2026-02-09.csv",
+                "--stats-json",
+                "./outputs/问答内测结果/feedback_score.json",
+                "--comments-csv",
+                "./outputs/问答内测结果/feedback_comments.csv",
+                "--plot-dir",
+                "./outputs/问答内测结果/plots",
+                "--report-md",
+                "./outputs/问答内测结果/feedback_report.md",
+            ],
+            "env": {},
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "错题集生成",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/analyze_regression_round_changes.py",
+            "console": "integratedTerminal",
+            "python": "${command:python.interpreterPath}",
+            "args": [
+                "--new-run-id",
+                "回归测试260430",
+                "--old-run-id",
+                "回归测试260427",
+            ],
+            "env": {},
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "AutoTest：一键回归（1.0/2.0自动分流）",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/run_regression.py",
+            "console": "integratedTerminal",
+            "python": "${command:python.interpreterPath}",
+            "args": [
+                // 主配置：在该文件的 datasets 中选择本次要运行的数据集
+                "--config-yaml",
+                "${workspaceFolder}/config/regression_pipeline.yaml",
+                // 本次任务 ID：每次运行前修改，输出目录会以它命名
+                "--run-id",
+                "回归测试260804",
+                // 所有数据集的输出根目录
+                "--regression-root",
+                "${workspaceFolder}/outputs/回归测试",
+                // 本次任务的汇总 Excel；文件名应与上面的 run-id 同步修改
+                "--summary-excel",
+                "${workspaceFolder}/outputs/回归测试/回归测试260804_混合评分汇总.xlsx",
+                // 用于识别评分结果目录，一般保持 scores 即可
+                "--scores-keywords",
+                "scores",
+                // 如需与旧任务对比，取消下面四行注释并填写旧 run-id
+                // "--old-run-id",
+                // "回归测试260801",
+                // "--delta-threshold",
+                // "0.3"
+            ],
+            "env": {},
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "回归得分汇总",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/csv_test_files.py",
+            "console": "integratedTerminal",
+            "python": "${command:python.interpreterPath}",
+            "args": [
+               "--regression-root", "${workspaceFolder}/outputs/回归测试", 
+               "--output-excel", "${workspaceFolder}/0320回归混合得分汇总.xlsx" 
+            ],
+            "env": {},
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}"
+        },
+    ],
+}
